@@ -1,0 +1,271 @@
+ /* --- RESET & BASE STYLES --- */
+        :root {
+            --bg-color: #000000;
+            --card-bg: #1d1d1f;
+            --text-main: #f5f5f7;
+            --text-secondary: #86868b;
+            --accent-blue: #2997ff;
+            --nav-height: 44px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: opacity 0.3s; }
+        a:hover { opacity: 0.7; }
+        ul { list-style: none; }
+
+        /* --- NAVIGATION (Sticky Blur) --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: var(--nav-height);
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+        }
+
+        .nav-links li a {
+            color: #d6d6d6;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            opacity: 0;
+            animation: fadeIn 1.5s ease forwards;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 8vw, 80px);
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            margin-bottom: 10px;
+            background: linear-gradient(180deg, #fff, #b0b0b0);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: clamp(20px, 4vw, 28px);
+            color: var(--text-secondary);
+            font-weight: 400;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            background-color: var(--accent-blue);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 980px; /* Apple's pill shape */
+            font-size: 17px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #0071e3;
+            transform: scale(1.02);
+            opacity: 1;
+        }
+
+        /* --- CONTENT SECTION (Grid) --- */
+        .section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 50px;
+            letter-spacing: -0.02em;
+        }
+
+        /* Bento Grid Style */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 30px;
+            padding: 40px;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: scale(1.02);
+        }
+
+        .card h3 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 17px;
+            line-height: 1.4;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            background: #333; /* Placeholder for image */
+            border-radius: 15px;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            font-size: 14px;
+        }
+        
+        /* Specific Card Styling (Example) */
+        .card.large {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 768px) {
+            .card.large { grid-column: span 1; }
+            .nav-links { gap: 15px; }
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #111;
+            padding: 50px 20px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-align: center;
+            border-top: 1px solid #333;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* --- โค้ดสำหรับทำสไลด์รูปภาพ --- */
+.slider-wrapper {
+    display: flex;              /* เรียงรูปเป็นแนวนอน */
+    overflow-x: auto;           /* ให้เลื่อนแนวนอนได้ */
+    scroll-snap-type: x mandatory; /* บังคับให้หยุดทีละรูป (ไม่หยุดครึ่งๆ กลางๆ) */
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    
+    /* ซ่อนแถบ Scrollbar เพื่อความสวยงาม */
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+.slider-wrapper::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+.slider-wrapper img {
+    flex: 0 0 100%;             /* ให้รูปกว้างเต็มกรอบ 1 รูปต่อ 1 หน้า */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;          /* ครอปรูปให้เต็มสวยงาม */
+    scroll-snap-align: center;  /* เวลาเลื่อนหยุด ให้รูปอยู่ตรงกลาง */
+}
+/* --- Apple Style Carousel CSS --- */
+
+/* Container for the carousel */
+.carousel-slides {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+/* Style of each image */
+.carousel-slides img {
+    position: absolute; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0; 
+    transition: opacity 0.8s ease-in-out; 
+}
+
+/* รูปที่กำลังแสดงอยู่ */
+.carousel-slides img.active {
+    opacity: 1; /* แสดงรูปนี้ */
+    z-index: 1;
+}
+
+/* Container for the dots */
+.carousel-dots {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 2;
+}
+
+/* Style of each dot */
+.dot {
+    width: 8px;
+    height: 8px;
+    background-color: rgba(255, 255, 255, 0.3); 
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Active dot */
+.dot.active {
+    background-color: rgba(255, 255, 255, 1); 
+    transform: scale(1.2); 
+}
